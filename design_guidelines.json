@@ -1,0 +1,134 @@
+{
+  "project_name": "Sandeep Kumar Portfolio",
+  "theme": "dark",
+  "design_philosophy": {
+    "identity": "E1: The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix Code aesthetics with cinematic visuals.",
+      "Emotion First: The site should feel 'alive' and 'intelligent'.",
+      "Content is King: Every project card tells a story.",
+      "Negative Space: Use deep black voids to make neon accents pop."
+    ],
+    "anti_patterns": [
+      "No boring Bootstrap columns.",
+      "No flat, dead colors. Use gradients and glows.",
+      "No default scroll. Use lenis for smooth momentum."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Outfit, sans-serif",
+      "body": "Inter, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-6xl md:text-8xl font-bold tracking-tight",
+      "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body": "text-base md:text-lg leading-relaxed text-slate-300"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;900&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#030712",
+      "surface": "#0f172a",
+      "surface_highlight": "#1e293b",
+      "text_primary": "#f8fafc",
+      "text_secondary": "#94a3b8",
+      "primary": "#3b82f6",
+      "secondary": "#8b5cf6",
+      "accent_cyan": "#06b6d4",
+      "accent_green": "#10b981",
+      "accent_orange": "#f97316"
+    },
+    "gradients": {
+      "hero_text": "bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400",
+      "card_border": "bg-gradient-to-r from-white/10 to-white/5",
+      "button_primary": "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500"
+    }
+  },
+  "layout_strategies": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-20 md:py-32",
+    "grid_system": "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8",
+    "bento_grid": {
+      "wrapper": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px]",
+      "card_large": "md:col-span-2 md:row-span-2",
+      "card_tall": "md:col-span-1 md:row-span-2",
+      "card_wide": "md:col-span-2 md:row-span-1"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-medium text-white transition-all duration-300 bg-indigo-600 rounded-full hover:bg-indigo-700 group",
+      "outline": "relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-medium text-indigo-400 transition-all duration-300 border border-indigo-500/30 rounded-full hover:border-indigo-500 hover:bg-indigo-500/10"
+    },
+    "cards": {
+      "base": "group relative overflow-hidden rounded-2xl bg-slate-900/50 border border-slate-800 backdrop-blur-sm transition-all duration-300 hover:border-slate-600/50 hover:shadow-2xl hover:shadow-indigo-500/10",
+      "glass": "bg-white/5 backdrop-blur-md border border-white/10"
+    },
+    "inputs": {
+      "base": "flex h-12 w-full rounded-lg border border-slate-800 bg-slate-950 px-4 py-2 text-sm ring-offset-slate-950 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "settings": {
+      "viewport_margin": "-100px",
+      "stagger_children": 0.1,
+      "default_transition": {
+        "type": "spring",
+        "stiffness": 100,
+        "damping": 20
+      }
+    },
+    "animations": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 20 },
+        "whileInView": { "opacity": 1, "y": 0 }
+      },
+      "scale_in": {
+        "initial": { "opacity": 0, "scale": 0.9 },
+        "whileInView": { "opacity": 1, "scale": 1 }
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "profile_placeholder": "https://api.dicebear.com/9.x/avataaars/svg?seed=Sandeep&backgroundColor=b6e3f4",
+      "abstract_bg_1": "https://images.unsplash.com/photo-1764258560205-53b523836e8f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwYWJzdHJhY3QlMjB0ZWNobm9sb2d5JTIwYmFja2dyb3VuZCUyMGRhcmslMjBibHVlJTIwcHVycGxlJTIwbmVvbnxlbnwwfHx8fDE3NzI5NTIzNTF8MA&ixlib=rb-4.1.0&q=85",
+      "abstract_bg_2": "https://images.unsplash.com/photo-1762278804729-13d330fad71a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwYWJzdHJhY3QlMjB0ZWNobm9sb2d5JTIwYmFja2dyb3VuZCUyMGRhcmslMjBibHVlJTIwcHVycGxlJTIwbmVvbnxlbnwwfHx8fDE3NzI5NTIzNTF8MA&ixlib=rb-4.1.0&q=85",
+      "project_placeholder": "https://images.unsplash.com/photo-1764258559704-0b7f0f02cae0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxmdXR1cmlzdGljJTIwYWJzdHJhY3QlMjB0ZWNobm9sb2d5JTIwYmFja2dyb3VuZCUyMGRhcmslMjBibHVlJTIwcHVycGxlJTIwbmVvbnxlbnwwfHx8fDE3NzI5NTIzNTF8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width-1.5"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure all text has a contrast ratio of at least 4.5:1 against the background.",
+    "focus_states": "All interactive elements must have a visible focus ring (ring-2 ring-indigo-500).",
+    "reduced_motion": "Respect 'prefers-reduced-motion' media query."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Install 'framer-motion', 'clsx', 'tailwind-merge', 'react-type-animation' (for hero), 'react-tsparticles' and 'tsparticles-slim' (for background).",
+    "2. Theme: Enforce dark mode in 'tailwind.config.js' and 'index.css'.",
+    "3. Hero: Create a 'HeroSection' component with a particle background and a typewriter effect for the title.",
+    "4. Navigation: Create a 'Navbar' that is sticky, glassmorphic, and collapses on mobile.",
+    "5. Skills: Use a grid of cards with hover effects (scale + glow).",
+    "6. Experience: Build a custom vertical timeline using flexbox and border-l-2.",
+    "7. Projects: Use a responsive grid. Project cards should have a 'View Project' and 'Source Code' button.",
+    "8. Contact: Simple form with validation styling.",
+    "9. Footer: Minimalist with social links.",
+    "10. Animations: Wrap sections in a 'motion.div' with 'whileInView' to trigger entrance animations."
+  ],
+  "universal_guidelines": [
+    "Do NOT use gradients for text if it compromises readability.",
+    "Do NOT use default scrollbars. Customize them to match the dark theme.",
+    "Ensure the site is fully responsive. Test grid collapse on mobile.",
+    "Use 'clsx' and 'tailwind-merge' for conditional class names."
+  ]
+}
