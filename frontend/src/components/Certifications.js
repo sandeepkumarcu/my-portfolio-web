@@ -62,7 +62,6 @@ export default function Certifications() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-orange-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}></p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>Certifications</h2>
           <div className="section-line mx-auto" style={{ background: 'linear-gradient(to right, #f97316, #8b5cf6)' }}></div>
         </motion.div>
