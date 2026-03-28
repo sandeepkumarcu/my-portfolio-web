@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { Mail, ArrowDown, Github, Linkedin, MapPin, ExternalLink } from 'lucide-react';
+import { Mail, ArrowDown, Github, Linkedin, MapPin, ExternalLink, Download } from 'lucide-react';
 
 const PROFILE_PHOTO = 'https://customer-assets.emergentagent.com/job_hey-platform-80/artifacts/xubsfjrf_WhatsApp%20Image%202026-03-08%20at%2012.12.24.jpeg';
 
@@ -139,6 +139,19 @@ export default function Hero() {
                 <Mail size={18} />
                 Get In Touch
               </motion.button>
+
+              <motion.a
+                href="/Sandeep_Kumar_Resume.pdf"
+                download="Sandeep_Kumar_Resume.pdf"
+                data-testid="hero-download-cv-btn"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex items-center gap-2 px-6 py-3 text-white font-medium rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 hover:border-blue-500/60 transition-all duration-300"
+              >
+                <Download size={18} />
+                Download CV
+              </motion.a>
+
               <motion.button
                 onClick={() => scrollTo('#projects')}
                 data-testid="hero-projects-btn"
