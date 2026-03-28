@@ -42,26 +42,15 @@ export default function Hero() {
       ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 pt-32">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-14">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-center gap-12 xl:gap-20">
 
           {/* Left: Text */}
           <motion.div
-            className="flex-1 text-center lg:text-left"
+            className="w-full lg:max-w-[580px] text-center lg:text-left"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm mb-6"
-              data-testid="availability-badge"
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-              Open to opportunities
-            </motion.div>
-
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -94,15 +83,15 @@ export default function Hero() {
             >
               <TypeAnimation
                 sequence={[
-                  'Full Stack Developer',
-                  2000,
+                  'Software Engineer | Full Stack Developer',
+                  2500,
                   'Mobile App Developer',
                   2000,
-                  'Java & Spring Boot Expert',
+                  'Cloud & AWS Engineer',
                   2000,
                   'Flutter Developer',
                   2000,
-                  'Software Engineer',
+                  'Node.js Backend Developer',
                   2000,
                 ]}
                 wrapper="span"
@@ -119,9 +108,9 @@ export default function Hero() {
               transition={{ delay: 0.7 }}
               className="text-slate-400 text-base md:text-lg max-w-lg mx-auto lg:mx-0 mb-6 leading-relaxed"
             >
-              Passionate software engineer building scalable web and mobile applications.
-              Currently at <span className="text-white font-medium">Capgemini</span>, delivering enterprise
-              solutions with Node.js, AWS, Java, Spring Boot, Angular, and Flutter.
+              Software engineer building scalable cloud-native backends and full-stack applications.
+              Currently at <span className="text-white font-medium">Capgemini</span>, delivering
+              enterprise solutions with Node.js, AWS, Angular, and Flutter.
             </motion.p>
 
             <motion.div
@@ -140,8 +129,8 @@ export default function Hero() {
               transition={{ delay: 0.9 }}
               className="flex flex-wrap gap-4 justify-center lg:justify-start"
             >
-              <motion.a
-                href="mailto:sandeepkumarcu@hotmail.com"
+              <motion.button
+                onClick={() => scrollTo('#contact')}
                 data-testid="hero-contact-btn"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -149,7 +138,7 @@ export default function Hero() {
               >
                 <Mail size={18} />
                 Get In Touch
-              </motion.a>
+              </motion.button>
               <motion.button
                 onClick={() => scrollTo('#projects')}
                 data-testid="hero-projects-btn"
@@ -209,12 +198,12 @@ export default function Hero() {
               </div>
 
               <motion.div
-                className="absolute -top-3 -right-2 bg-[#0f172a] border border-blue-500/30 rounded-xl px-3 py-2 text-xs font-mono text-blue-400 shadow-lg float-anim-2"
+                className="absolute -top-3 -right-2 bg-[#0f172a] border border-green-500/30 rounded-xl px-3 py-2 text-xs font-mono text-green-400 shadow-lg float-anim-2"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1.2, type: 'spring' }}
               >
-                &lt;SpringBoot/&gt;
+                Node.js
               </motion.div>
 
               <motion.div
@@ -227,13 +216,13 @@ export default function Hero() {
               </motion.div>
 
               <motion.div
-                className="absolute top-1/2 -translate-y-1/2 -right-20 bg-[#0f172a] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs font-mono text-cyan-400 shadow-lg hidden lg:flex items-center gap-1.5"
+                className="absolute top-1/2 -translate-y-1/2 -right-20 bg-[#0f172a] border border-orange-500/30 rounded-xl px-3 py-2 text-xs font-mono text-orange-400 shadow-lg hidden lg:flex items-center gap-1.5"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.5 }}
               >
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                Java
+                <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                AWS
               </motion.div>
 
               <motion.div
@@ -270,7 +259,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4 }}
-          onClick={() => scrollTo('#about')}
+          onClick={() => scrollTo('#objective')}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600 hover:text-slate-400 transition-colors"
           data-testid="scroll-indicator"
         >

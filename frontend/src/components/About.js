@@ -24,7 +24,7 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-blue-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>// about_me</p>
+          <p className="text-blue-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}></p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>Who Am I?</h2>
           <div className="section-line mx-auto"></div>
         </motion.div>
@@ -42,7 +42,7 @@ export default function About() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white" style={{ fontFamily: 'Outfit, sans-serif' }}>Sandeep Kumar</h3>
-                <p className="text-blue-400 text-sm">Analyst @ Capgemini</p>
+          <p className="text-blue-400 text-sm">Software Engineer @ Capgemini</p>
               </div>
             </div>
 
@@ -52,7 +52,7 @@ export default function About() {
 
             <div className="space-y-4 text-slate-400 leading-relaxed">
               <p>
-                I'm a passionate Software Engineer currently working at <strong className="text-slate-200">Capgemini Pvt. Ltd.</strong> in Hyderabad. I specialize in building scalable backend systems using <strong className="text-slate-200">Node.js</strong>, serverless architectures on <strong className="text-slate-200">AWS (Lambda, S3, SQS, SNS)</strong>, and enterprise applications with Java & Spring Boot.
+                I'm a passionate Software Engineer currently working at <strong className="text-slate-200">Capgemini Pvt. Ltd.</strong> in Hyderabad. I specialize in building scalable backend systems using <strong className="text-slate-200">Node.js</strong>, serverless cloud architectures on <strong className="text-slate-200">AWS (Lambda, S3, SQS, SNS, EventBridge)</strong>, and mobile applications with Flutter.
               </p>
               <p>
                 My academic journey — <strong className="text-slate-200">MCA from Chandigarh University</strong> and <strong className="text-slate-200">BCA from S.K.M. University</strong> — gave me a solid foundation that I continue to build upon every day.

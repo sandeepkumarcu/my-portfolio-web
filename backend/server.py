@@ -4,6 +4,9 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
 from typing import List
@@ -24,6 +27,56 @@ app = FastAPI()
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
+
+
+class ContactMessage(BaseModel):
+    name: str
+    email: str
+    message: str
+
+@api_router.post("/contact")
+async def send_contact_email(data: ContactMessage):
+    smtp_user = os.environ.get('SMTP_USER', '')
+    smtp_password = os.environ.get('SMTP_PASSWORD', '')
+    smtp_host = os.environ.get('SMTP_HOST', 'smtp-mail.outlook.com')
+    smtp_port = int(os.environ.get('SMTP_PORT', '587'))
+    recipient = os.environ.get('CONTACT_EMAIL', 'sandeepkumarcu@hotmail.com')
+
+    if not smtp_user or not smtp_password:
+        logger.info(f"[Contact Form] {data.name} <{data.email}>: {data.message[:120]}")
+        return {"success": True, "message": "Message received! I'll get back to you soon."}
+
+    try:
+        msg = MIMEMultipart('alternative')
+        msg['Subject'] = f"Portfolio Contact: Message from {data.name}"
+        msg['From'] = smtp_user
+        msg['To'] = recipient
+        msg['Reply-To'] = data.email
+
+        text_body = f"Name: {data.name}\nEmail: {data.email}\n\nMessage:\n{data.message}"
+        html_body = f"""<html><body style="font-family:Arial,sans-serif;background:#f4f4f4;padding:20px;">
+        <div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;padding:30px;border-top:4px solid #3b82f6;">
+        <h2 style="color:#3b82f6;margin-top:0;">New Portfolio Contact</h2>
+        <p><strong>Name:</strong> {data.name}</p>
+        <p><strong>Reply-To:</strong> <a href="mailto:{data.email}">{data.email}</a></p>
+        <hr style="border:1px solid #eee;margin:16px 0;" />
+        <p><strong>Message:</strong></p>
+        <p style="color:#555;line-height:1.6;">{data.message}</p>
+        </div></body></html>"""
+
+        msg.attach(MIMEText(text_body, 'plain'))
+        msg.attach(MIMEText(html_body, 'html'))
+
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
+            server.ehlo()
+            server.starttls()
+            server.login(smtp_user, smtp_password)
+            server.sendmail(smtp_user, recipient, msg.as_string())
+
+        return {"success": True, "message": "Message sent successfully!"}
+    except Exception as e:
+        logger.error(f"Email send error: {str(e)}")
+        return {"success": False, "message": "Failed to send email. Please try again later."}
 
 
 # Define Models

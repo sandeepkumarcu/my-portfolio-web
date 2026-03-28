@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const contactInfo = [
   {
@@ -32,17 +34,40 @@ const contactInfo = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    setError('');
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`);
-    window.location.href = `mailto:sandeepkumarcu@hotmail.com?subject=${subject}&body=${body}`;
-    setSent(true);
-    setForm({ name: '', email: '', message: '' });
-    setTimeout(() => setSent(false), 5000);
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError('Please fill in all fields.');
+      return;
+    }
+    setLoading(true);
+    setError('');
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSent(true);
+        setForm({ name: '', email: '', message: '' });
+      } else {
+        setError(data.message || 'Failed to send. Please try again.');
+      }
+    } catch (err) {
+      setError('Could not send message. Please email directly: sandeepkumarcu@hotmail.com');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -58,7 +83,6 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-green-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>// get_in_touch</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>Contact Me</h2>
           <div className="section-line mx-auto" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)' }}></div>
         </motion.div>
@@ -74,7 +98,8 @@ export default function Contact() {
               Let's work together
             </h3>
             <p className="text-slate-400 mb-8 leading-relaxed">
-              I'm actively looking for exciting opportunities and collaborations. Whether you have a job opportunity, an interesting project, or just want to say hello — my inbox is always open!
+              I'm actively looking for exciting opportunities and collaborations. Whether you have a job opportunity,
+              an interesting project, or just want to say hello — my inbox is always open!
             </p>
 
             <div className="space-y-4">
@@ -116,7 +141,14 @@ export default function Contact() {
                   <CheckCircle size={32} className="text-green-400" />
                 </div>
                 <h3 className="text-xl font-bold text-white" style={{ fontFamily: 'Outfit, sans-serif' }}>Message Sent!</h3>
-                <p className="text-slate-400 text-sm">Thanks for reaching out. I'll get back to you soon!</p>
+                <p className="text-slate-400 text-sm max-w-xs">Thanks for reaching out. I'll get back to you as soon as possible!</p>
+                <button
+                  onClick={() => setSent(false)}
+                  className="text-blue-400 text-sm hover:underline mt-2"
+                  data-testid="send-another-btn"
+                >
+                  Send another message
+                </button>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} data-testid="contact-form" className="space-y-5">
@@ -159,15 +191,38 @@ export default function Contact() {
                     className="w-full px-4 py-3 bg-[#0f172a] border border-white/10 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all text-sm resize-none"
                   />
                 </div>
+
+                {error && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2.5 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm"
+                    data-testid="contact-error"
+                  >
+                    <AlertCircle size={16} />
+                    {error}
+                  </motion.div>
+                )}
+
                 <motion.button
                   type="submit"
                   data-testid="contact-submit-btn"
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 shadow-lg shadow-blue-500/20 transition-all duration-300 flex items-center justify-center gap-2"
+                  disabled={loading}
+                  whileHover={!loading ? { scale: 1.02, y: -1 } : {}}
+                  whileTap={!loading ? { scale: 0.98 } : {}}
+                  className="w-full py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 shadow-lg shadow-blue-500/20 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send size={17} />
-                  Send Message
+                  {loading ? (
+                    <>
+                      <Loader size={17} className="animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={17} />
+                      Send Message
+                    </>
+                  )}
                 </motion.button>
               </form>
             )}

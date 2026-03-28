@@ -29,7 +29,16 @@ Build a professional, creative, animated portfolio website for Sandeep Kumar (Fu
 - Contact: form (mailto) + contact info cards
 - Footer: social links, back-to-top
 
-### v1.1 — Content Update (Feb 2026)
+### v1.2 — UI + Content Refinements (Mar 2026)
+- **Responsiveness**: Hero layout changed from `justify-between` to `justify-center gap-12 xl:gap-20` for better balance on large/ultrawide screens; text block constrained to `max-w-[580px]`
+- **Title updated**: Removed "Java & Spring Boot Expert" from TypeAnimation; new sequence leads with "Software Engineer | Full Stack Developer"
+- **Experience label**: "Analyst @ Capgemini" → "Software Engineer @ Capgemini"
+- **Removed**: "Open to opportunities" badge from Hero; all `// comment_style` labels from every section heading
+- **Hero floating badges**: Replaced `<SpringBoot/>` → `Node.js`; `Java` → `AWS`; kept Flutter and Angular
+- **Skills rule**: "Spring Boot" kept only in Skills > Backend category; removed from Hero, About bio, and tags
+- **About bio**: Rewritten to highlight Node.js, AWS (Lambda, S3, SQS, SNS, EventBridge), Flutter — no Spring Boot
+- **New section**: `Objective.js` — "Professional Objective" card added between Hero and About
+- **Email functionality**: Backend `/api/contact` POST endpoint (FastAPI + smtplib); Contact form now POSTs to API with validation, loading state, error messages, and success animation. SMTP config in `.env` (fill SMTP_USER + SMTP_PASSWORD to activate real email delivery)
 - Updated Skills to 6 properly grouped categories:
   - Languages: Java, JavaScript, Flutter (Dart), Python, C++
   - Frontend: Angular, AngularJS, HTML5, CSS3, Responsive UI

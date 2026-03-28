@@ -71,7 +71,7 @@ export default function Skills() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="text-purple-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}>// tech_stack</p>
+          <p className="text-purple-400 text-sm tracking-widest uppercase mb-3" style={{ fontFamily: 'JetBrains Mono, monospace' }}></p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>Skills & Expertise</h2>
           <div className="section-line mx-auto" style={{ background: 'linear-gradient(to right, #8b5cf6, #06b6d4)' }}></div>
         </motion.div>
